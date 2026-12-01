@@ -1,0 +1,20 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, sans-serif;
+  background: #fff;
+  color: #222;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 10vw, 8rem);
+  margin: 0 16px;
+}
