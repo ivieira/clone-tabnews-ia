@@ -1,3 +1,48 @@
-export default function Home() {
-  return <h1>Eu te amo, filha</h1>;
+import Confetti from "./confetti";
+
+export const revalidate = 60;
+
+async function getTotalContents() {
+  try {
+    const response = await fetch(
+      "https://www.tabnews.com.br/api/v1/contents?per_page=1&strategy=new",
+      { next: { revalidate: 60 } },
+    );
+
+    if (!response.ok) return null;
+
+    const total = Number(response.headers.get("x-pagination-total-rows"));
+    return Number.isFinite(total) ? total : null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function Home() {
+  const totalContents = await getTotalContents();
+
+  return (
+    <main>
+      <Confetti />
+      <h1>Em Construção</h1>
+      <p className="description">
+        Estamos neste exato momento reconstruindo o TabNews, um lugar na
+        Internet para quem trabalha com tecnologia e precisa consumir conteúdos
+        com valor concreto.
+      </p>
+      <p className="total">
+        {totalContents !== null ? (
+          <>
+            <strong>{totalContents.toLocaleString("pt-BR")}</strong> conteúdos
+            publicados no TabNews
+          </>
+        ) : (
+          "Não foi possível carregar o total de conteúdos publicados no TabNews."
+        )}
+      </p>
+      <a href="https://www.tabnews.com.br" target="_blank" rel="noopener noreferrer">
+        Acesse o TabNews oficial
+      </a>
+    </main>
+  );
 }
