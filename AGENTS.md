@@ -15,6 +15,8 @@
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: sobe o build de produção
+- `npm run lint`: roda o ESLint (config em `eslint.config.mjs`)
+- `npm run format`: formata o código com o Prettier (`npm run format:check` só verifica)
 
 ## Convenções
 
