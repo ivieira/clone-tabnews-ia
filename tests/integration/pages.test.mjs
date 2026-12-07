@@ -8,7 +8,8 @@ describe("GET /", () => {
     const html = await response.text();
 
     expect(response.status).toBe(200);
-    expect(html).toContain("Em Construção");
+    const h1 = html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1];
+    expect(h1).toBe("Em Construção");
   });
 });
 
